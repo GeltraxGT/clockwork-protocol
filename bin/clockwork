@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Clockwork Protocol CLI: demo | bench | sim.
+
+Exit codes: 0 success, 2 usage error or missing core, 1 other error.
+"""
+
+import os
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+USAGE = "usage: clockwork demo|bench|sim [--horizon N] [--seed N]"
+POLICIES = ("clockwork", "timer_wheel", "cron")
+
+
+def load_core():
+    try:
+        from clockwork import core
+    except ImportError as exc:
+        print("error: clockwork core is absent (%s)" % exc, file=sys.stderr)
+        raise SystemExit(2)
+    return core
+
+
+def parse_options(args):
+    horizon, seed = 200, 42
+    i = 0
+    while i < len(args):
+        flag = args[i]
+        if flag not in ("--horizon", "--seed") or i + 1 >= len(args):
+            print(USAGE, file=sys.stderr)
+            raise SystemExit(2)
+        try:
+            value = int(args[i + 1])
+        except ValueError:
+            print(USAGE, file=sys.stderr)
+            raise SystemExit(2)
+        if flag == "--horizon":
+            horizon = value
+        else:
+            seed = value
+        i += 2
+    if horizon < 1:
+        print("error: --horizon must be >= 1", file=sys.stderr)
+        raise SystemExit(2)
+    return horizon, seed
+
+
+def format_row(policy, result):
+    return (
+        "%-12s runs=%4d/%-4d missed=%-4d deferred=%-4d jitter_mean=%.3f "
+        "jitter_p95=%.3f jitter_max=%.3f fairness=%.3f energy=%d windings=%d"
+        % (
+            policy,
+            sum(result["runs"].values()),
+            sum(result["expected"].values()),
+            result["missed"],
+            result["deferred"],
+            result["jitter_mean"],
+            result["jitter_p95"],
+            result["jitter_max"],
+            result["fairness"],
+            result["energy_used"],
+            result["windings"],
+        )
+    )
+
+
+def cmd_sim(horizon, seed):
+    core = load_core()
+    tasks = core.default_tasks()
+    print("policy comparison: %d tasks, horizon=%d ticks, seed=%d"
+          % (len(tasks), horizon, seed))
+    for policy in POLICIES:
+        result = core.run_schedule(policy, tasks, horizon, seed=seed)
+        print(format_row(policy, result))
+    return 0
+
+
+def cmd_demo(horizon, seed):
+    core = load_core()
+    tasks = core.default_tasks()
+    print("Clockwork Protocol demo")
+    print("An escapement releases due tasks exactly on tick; gear ratios")
+    print("(periods) set frequencies; a mainspring energy budget limits work")
+    print("between windings; jewel tasks are protected when energy is tight.")
+    print("")
+    print("workload:")
+    for task in tasks:
+        print("  %-16s period=%-3d cost=%-3d jewel=%s phase=%d"
+              % (task.name, task.period, task.cost, task.jewel, task.phase))
+    print("")
+    result = core.run_schedule("clockwork", tasks, horizon, seed=seed)
+    print(format_row("clockwork", result))
+    print("runs by task: %s" % result["runs"])
+    return 0
+
+
+def cmd_bench():
+    script = os.path.join(ROOT, "bench", "benchmark.py")
+    completed = subprocess.run([sys.executable, script])
+    return completed.returncode
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not argv or argv[0] not in ("demo", "bench", "sim"):
+        print(USAGE, file=sys.stderr)
+        return 2
+    command, rest = argv[0], argv[1:]
+    try:
+        if command == "bench":
+            if rest:
+                print(USAGE, file=sys.stderr)
+                return 2
+            return cmd_bench()
+        horizon, seed = parse_options(rest)
+        if command == "sim":
+            return cmd_sim(horizon, seed)
+        return cmd_demo(horizon, seed)
+    except SystemExit as exc:
+        return int(exc.code or 0)
+    except Exception as exc:  # noqa: BLE001 - CLI boundary: report, exit 1
+        print("error: %s" % exc, file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
