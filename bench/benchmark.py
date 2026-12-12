@@ -92,12 +92,12 @@ def scenarios(core):
         "many_tasks": (
             _many_tasks(core),
             1000,
-            {"energy_capacity": 200, "wind_interval": 50, "poll_interval": 10},
+            {"energy_capacity": 1500, "wind_interval": 50, "poll_interval": 10},
         ),
         "mixed_periods": (
             _mixed_period_tasks(core),
             1000,
-            {"energy_capacity": 120, "wind_interval": 60, "poll_interval": 10},
+            {"energy_capacity": 400, "wind_interval": 60, "poll_interval": 10},
         ),
     }
 
