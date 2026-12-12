@@ -1,0 +1,178 @@
+{
+  "policies": [
+    "clockwork",
+    "timer_wheel",
+    "cron"
+  ],
+  "scenarios": {
+    "ample_energy": {
+      "horizon": 1000,
+      "policies": {
+        "clockwork": {
+          "deferred": 0.0,
+          "energy_used": 863.0,
+          "fairness": 1.0,
+          "jitter_max": 0.0,
+          "jitter_mean": 0.0,
+          "jitter_p95": 0.0,
+          "missed": 0.0,
+          "total_expected": 503.0,
+          "total_runs": 503.0,
+          "windings": 9.0
+        },
+        "cron": {
+          "deferred": 0.0,
+          "energy_used": 0.0,
+          "fairness": 0.9999909294802519,
+          "jitter_max": 9.0,
+          "jitter_mean": 2.5429141716566868,
+          "jitter_p95": 8.0,
+          "missed": 2.0,
+          "total_expected": 503.0,
+          "total_runs": 501.0,
+          "windings": 0.0
+        },
+        "timer_wheel": {
+          "deferred": 0.0,
+          "energy_used": 0.0,
+          "fairness": 1.0,
+          "jitter_max": 3.0,
+          "jitter_mean": 1.4937044400265076,
+          "jitter_p95": 3.0,
+          "missed": 0.0,
+          "total_expected": 503.0,
+          "total_runs": 503.0,
+          "windings": 0.0
+        }
+      }
+    },
+    "many_tasks": {
+      "horizon": 1000,
+      "policies": {
+        "clockwork": {
+          "deferred": 0.0,
+          "energy_used": 23284.0,
+          "fairness": 1.0,
+          "jitter_max": 0.0,
+          "jitter_mean": 0.0,
+          "jitter_p95": 0.0,
+          "missed": 0.0,
+          "total_expected": 8705.0,
+          "total_runs": 8705.0,
+          "windings": 19.0
+        },
+        "cron": {
+          "deferred": 0.0,
+          "energy_used": 0.0,
+          "fairness": 0.9999554716680145,
+          "jitter_max": 9.0,
+          "jitter_mean": 4.517617060732499,
+          "jitter_p95": 9.0,
+          "missed": 77.0,
+          "total_expected": 8705.0,
+          "total_runs": 8628.0,
+          "windings": 0.0
+        },
+        "timer_wheel": {
+          "deferred": 0.0,
+          "energy_used": 0.0,
+          "fairness": 0.9999893888972812,
+          "jitter_max": 3.0,
+          "jitter_mean": 1.5010147590303802,
+          "jitter_p95": 3.0,
+          "missed": 9.333333333333334,
+          "total_expected": 8705.0,
+          "total_runs": 8695.666666666666,
+          "windings": 0.0
+        }
+      }
+    },
+    "mixed_periods": {
+      "horizon": 1000,
+      "policies": {
+        "clockwork": {
+          "deferred": 0.0,
+          "energy_used": 4690.0,
+          "fairness": 1.0,
+          "jitter_max": 0.0,
+          "jitter_mean": 0.0,
+          "jitter_p95": 0.0,
+          "missed": 0.0,
+          "total_expected": 2470.0,
+          "total_runs": 2470.0,
+          "windings": 16.0
+        },
+        "cron": {
+          "deferred": 0.0,
+          "energy_used": 0.0,
+          "fairness": 0.9999513503420635,
+          "jitter_max": 9.0,
+          "jitter_mean": 4.5967280163599185,
+          "jitter_p95": 9.0,
+          "missed": 25.0,
+          "total_expected": 2470.0,
+          "total_runs": 2445.0,
+          "windings": 0.0
+        },
+        "timer_wheel": {
+          "deferred": 0.0,
+          "energy_used": 0.0,
+          "fairness": 0.9999974740895875,
+          "jitter_max": 3.0,
+          "jitter_mean": 1.48154064056983,
+          "jitter_p95": 3.0,
+          "missed": 3.6666666666666665,
+          "total_expected": 2470.0,
+          "total_runs": 2466.3333333333335,
+          "windings": 0.0
+        }
+      }
+    },
+    "tight_energy": {
+      "horizon": 1000,
+      "policies": {
+        "clockwork": {
+          "deferred": 178982.0,
+          "energy_used": 300.0,
+          "fairness": 0.441161319579159,
+          "jitter_max": 445.0,
+          "jitter_mean": 166.29457364341084,
+          "jitter_p95": 415.0,
+          "missed": 374.0,
+          "total_expected": 503.0,
+          "total_runs": 129.0,
+          "windings": 9.0
+        },
+        "cron": {
+          "deferred": 0.0,
+          "energy_used": 0.0,
+          "fairness": 0.9999909294802519,
+          "jitter_max": 9.0,
+          "jitter_mean": 2.5429141716566868,
+          "jitter_p95": 8.0,
+          "missed": 2.0,
+          "total_expected": 503.0,
+          "total_runs": 501.0,
+          "windings": 0.0
+        },
+        "timer_wheel": {
+          "deferred": 0.0,
+          "energy_used": 0.0,
+          "fairness": 1.0,
+          "jitter_max": 3.0,
+          "jitter_mean": 1.4937044400265076,
+          "jitter_p95": 3.0,
+          "missed": 0.0,
+          "total_expected": 503.0,
+          "total_runs": 503.0,
+          "windings": 0.0
+        }
+      }
+    }
+  },
+  "seeds": [
+    1,
+    42,
+    1337
+  ]
+}
